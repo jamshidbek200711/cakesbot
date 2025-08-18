@@ -1,12 +1,8 @@
-const db = require("../db");
-
 module.exports = (bot) => {
   bot.onText(/\/start/, (msg) => {
     const chatId = msg.chat.id;
     const name = msg.from.first_name;
 
-    // DB ga yozish
-    db.run("INSERT OR IGNORE INTO users (id, name) VALUES (?, ?)", [chatId, name]);
 
     bot.sendMessage(
       chatId,
@@ -15,7 +11,7 @@ module.exports = (bot) => {
         reply_markup: {
           keyboard: [
             ["🍰 Mahsulotlar", "ℹ️ Biz haqimizda"],
-            ["📞 Bog‘lanish"],
+            ["Buyurtma berish"],
           ],
           resize_keyboard: true,
         },
